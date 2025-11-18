@@ -1,0 +1,13 @@
+graph TD
+    Start([User Input]) --> AgentNode
+    
+    AgentNode{Decide Action}
+    
+    AgentNode -->|Needs Info| Tool_Search[Tool: Search Notes]
+    AgentNode -->|Save Info| Tool_Save[Tool: Create Note]
+    AgentNode -->|Set Reminder| Tool_Schedule[Tool: Schedule Reminder]
+    AgentNode -->|Direct Answer| End([Stream Response])
+    
+    Tool_Search --> AgentNode
+    Tool_Save --> AgentNode
+    Tool_Schedule --> AgentNode

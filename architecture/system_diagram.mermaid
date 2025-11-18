@@ -1,0 +1,26 @@
+graph TD
+    subgraph Client [Frontend - Angular 19]
+        UI[Chat Interface]
+        WS_Client[WebSocket Client]
+    end
+
+    subgraph Backend [API - FastAPI]
+        API[REST Endpoints]
+        WS_Server[WebSocket Manager]
+        Agent[LangGraph Agent]
+        Scheduler[APScheduler]
+    end
+
+    subgraph Data_Infrastructure [Docker Containers]
+        DB[(Postgres + pgvector)]
+        LF[Langfuse Observability]
+    end
+
+    UI -->|HTTP JSON| API
+    WS_Client <-->|Real-time Alerts| WS_Server
+    
+    Agent -->|Read/Write| DB
+    Scheduler -->|Poll Reminders| DB
+    Scheduler -->|Trigger Alert| WS_Server
+    
+    Agent -.->|Async Traces| LF
